@@ -24,9 +24,15 @@ function SectionHeading({ children }: { children: React.ReactNode }) {
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-[#FFFCF8]">
+    <div className="relative min-h-screen bg-[#FFFCF8]">
+      {/* IgG antibody backbone (PDB 1IGT) as a faint all-over watermark. */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[url('/images/antibody-tile.svg')] bg-repeat opacity-[0.14]"
+        style={{ backgroundSize: "1150px 1150px" }}
+      />
       {/* Don't have a great call on whether max-w-screen-xl is better */}
-      <div className="max-w-screen-lg mx-auto px-8 py-24">
+      <div className="relative max-w-screen-lg mx-auto px-8 py-24">
         {/* Grid Layout */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-2">
           {/* Left Column - Fixed Info */}
