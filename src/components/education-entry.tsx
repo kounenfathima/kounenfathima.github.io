@@ -19,7 +19,7 @@ export function EducationEntry({ education }: { education: Education }) {
               {education.thesisUrl ? (
                 <a
                   href={education.thesisUrl}
-                  className="hover:underline"
+                  className="hover:text-accent hover:underline"
                   target="_blank"
                   rel="noopener noreferrer"
                 >

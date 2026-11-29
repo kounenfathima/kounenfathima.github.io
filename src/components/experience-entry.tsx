@@ -10,7 +10,7 @@ export function ExperienceEntry({ experience }: { experience: Experience }) {
           {experience.companyUrl ? (
             <a
               href={experience.companyUrl}
-              className="hover:text-zinc-600 transition-colors"
+              className="hover:text-accent transition-colors"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -36,7 +36,7 @@ export function ExperienceEntry({ experience }: { experience: Experience }) {
           </p>
         )}
         {experience.bullets && experience.bullets.length > 0 && (
-          <ul className="list-disc pl-5 mt-3 space-y-2 marker:text-zinc-400">
+          <ul className="list-disc pl-5 mt-3 space-y-2 marker:text-accent/60">
             {experience.bullets.map((bullet, index) => (
               <li
                 key={index}

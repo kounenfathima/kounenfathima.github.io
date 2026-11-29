@@ -11,6 +11,7 @@ export interface AboutMe {
   twitterUsername?: string;
   githubUsername?: string;
   linkedinUsername?: string;
+  orcidId?: string; // e.g. "0000-0002-1825-0097"
   funDescription?: string; // Gets placed in the left sidebar
   secretDescription?: string; // Gets placed in the bottom
   altName?: string;
@@ -29,11 +30,11 @@ export const aboutMe: AboutMe = {
   // A portrait crop works best; the layout uses a 3:4 frame.
   imageUrl: "/images/profile.jpg",
   //
-  // CV: put your PDF at public/cv.pdf, then uncomment the next line.
-  // cvUrl: "/cv.pdf",
+  // CV: the PDF lives at public/CV.pdf (the name is case-sensitive on GitHub Pages).
+  cvUrl: "/CV.pdf",
   //
-  // GITHUB: replace with your username once your repos are public.
-  // githubUsername: "your-username",
+  githubUsername: "kounenfathima",
   linkedinUsername: "kounen-fathima",
-  // googleScholarUrl: "",
+  orcidId: "0009-0009-0394-1352",
+  googleScholarUrl: "https://scholar.google.com/citations?user=Ne-nn6sAAAAJ",
 };

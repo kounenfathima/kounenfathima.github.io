@@ -9,6 +9,29 @@ import {
 } from "lucide-react";
 import { AboutMe } from "@/data/aboutme";
 
+// ORCID iD mark drawn in the same outline style as the lucide icons beside it
+// (lucide has no ORCID icon).
+function OrcidIcon({ size = 14 }: { size?: number }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <circle cx="12" cy="12" r="10" />
+      <path d="M8.5 10.5v6" />
+      <circle cx="8.5" cy="7.5" r="0.6" fill="currentColor" />
+      <path d="M11.5 10.5v6h1.75a3 3 0 0 0 0-6z" />
+    </svg>
+  );
+}
+
 interface ProfileSectionProps {
   aboutMe: AboutMe;
 }
@@ -48,7 +71,7 @@ export function ProfileSection({ aboutMe }: ProfileSectionProps) {
           {aboutMe.institutionUrl ? (
             <a
               href={aboutMe.institutionUrl}
-              className="hover:text-zinc-900 transition-colors duration-300"
+              className="hover:text-accent transition-colors duration-300"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -62,7 +85,7 @@ export function ProfileSection({ aboutMe }: ProfileSectionProps) {
           {aboutMe.blogUrl && (
             <a
               href={aboutMe.blogUrl}
-              className="group inline-flex items-center gap-2 text-xs text-zinc-500 hover:text-zinc-900 transition-colors duration-300"
+              className="group inline-flex items-center gap-2 text-xs text-zinc-500 hover:text-accent transition-colors duration-300"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -76,7 +99,7 @@ export function ProfileSection({ aboutMe }: ProfileSectionProps) {
           {aboutMe.cvUrl && (
             <a
               href={aboutMe.cvUrl}
-              className="group inline-flex items-center gap-2 text-xs text-zinc-500 hover:text-zinc-900 transition-colors duration-300"
+              className="group inline-flex items-center gap-2 text-xs text-zinc-500 hover:text-accent transition-colors duration-300"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -91,7 +114,7 @@ export function ProfileSection({ aboutMe }: ProfileSectionProps) {
         <div className="space-y-2">
           <a
             href={`mailto:${aboutMe.email}`}
-            className="inline-flex items-center gap-2 text-sm text-zinc-600 hover:text-zinc-900 transition-colors"
+            className="inline-flex items-center gap-2 text-sm text-zinc-600 hover:text-accent transition-colors"
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -103,7 +126,7 @@ export function ProfileSection({ aboutMe }: ProfileSectionProps) {
               <br />
               <a
                 href={aboutMe.googleScholarUrl}
-                className="inline-flex items-center gap-2 text-sm text-zinc-600 hover:text-zinc-900 transition-colors"
+                className="inline-flex items-center gap-2 text-sm text-zinc-600 hover:text-accent transition-colors"
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -112,12 +135,26 @@ export function ProfileSection({ aboutMe }: ProfileSectionProps) {
               </a>
             </>
           )}
+          {aboutMe.orcidId && (
+            <>
+              <br />
+              <a
+                href={`https://orcid.org/${aboutMe.orcidId}`}
+                className="inline-flex items-center gap-2 text-sm text-zinc-600 hover:text-accent transition-colors"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <OrcidIcon size={14} />
+                orcid.org/{aboutMe.orcidId}
+              </a>
+            </>
+          )}
           {aboutMe.twitterUsername && (
             <>
               <br />
               <a
                 href={`https://twitter.com/${aboutMe.twitterUsername}`}
-                className="inline-flex items-center gap-2 text-sm text-zinc-600 hover:text-zinc-900 transition-colors"
+                className="inline-flex items-center gap-2 text-sm text-zinc-600 hover:text-accent transition-colors"
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -130,7 +167,7 @@ export function ProfileSection({ aboutMe }: ProfileSectionProps) {
               <br />
               <a
                 href={`https://github.com/${aboutMe.githubUsername}`}
-                className="inline-flex items-center gap-2 text-sm text-zinc-600 hover:text-zinc-900 transition-colors"
+                className="inline-flex items-center gap-2 text-sm text-zinc-600 hover:text-accent transition-colors"
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -144,7 +181,7 @@ export function ProfileSection({ aboutMe }: ProfileSectionProps) {
               <br />
               <a
                 href={`https://www.linkedin.com/in/${aboutMe.linkedinUsername}`}
-                className="inline-flex items-center gap-2 text-sm text-zinc-600 hover:text-zinc-900 transition-colors"
+                className="inline-flex items-center gap-2 text-sm text-zinc-600 hover:text-accent transition-colors"
                 target="_blank"
                 rel="noopener noreferrer"
               >

@@ -1,6 +1,6 @@
-import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { Publication } from "@/data/publication";
+import { FigureThumbnail } from "@/components/figure-thumbnail";
 
 export function PublicationEntry({
   publication,
@@ -10,13 +10,11 @@ export function PublicationEntry({
   return (
     <div className="flex flex-col sm:flex-row gap-6">
       {publication.imageUrl && (
-        <div className="w-full sm:w-1/4 min-w-[160px] relative">
-          <Image
+        <div className="w-full max-w-sm sm:w-44 shrink-0">
+          <FigureThumbnail
             src={publication.imageUrl}
-            alt={publication.title}
-            width={160}
-            height={200}
-            className="rounded-lg transition-all duration-300"
+            alt={`Figure from "${publication.title}"`}
+            caption={publication.imageCaption}
           />
         </div>
       )}
@@ -36,14 +34,16 @@ export function PublicationEntry({
         </div>
         <h3 className="font-serif text-md mb-3">{publication.title}</h3>
         <p
-          className="text-sm text-zinc-600 mb-4"
+          className="text-sm text-zinc-600 mb-4 [&_b]:text-accent"
           dangerouslySetInnerHTML={{ __html: publication.authors }}
         />
         <div className="flex flex-row gap-6">
           {publication.paperUrl && (
             <a
               href={publication.paperUrl}
-              className="group inline-flex items-center gap-2 text-xs text-zinc-500 hover:text-zinc-900 transition-colors duration-300"
+              className="group inline-flex items-center gap-2 text-xs text-zinc-500 hover:text-accent transition-colors duration-300"
+              target="_blank"
+              rel="noopener noreferrer"
             >
               <ArrowUpRight
                 size={12}
@@ -55,7 +55,9 @@ export function PublicationEntry({
           {publication.codeUrl && (
             <a
               href={publication.codeUrl}
-              className="group inline-flex items-center gap-2 text-xs text-zinc-500 hover:text-zinc-900 transition-colors duration-300"
+              className="group inline-flex items-center gap-2 text-xs text-zinc-500 hover:text-accent transition-colors duration-300"
+              target="_blank"
+              rel="noopener noreferrer"
             >
               <ArrowUpRight
                 size={12}
@@ -67,7 +69,9 @@ export function PublicationEntry({
           {publication.bibtex && (
             <a
               href={publication.bibtex}
-              className="group inline-flex items-center gap-2 text-xs text-zinc-500 hover:text-zinc-900 transition-colors duration-300"
+              className="group inline-flex items-center gap-2 text-xs text-zinc-500 hover:text-accent transition-colors duration-300"
+              target="_blank"
+              rel="noopener noreferrer"
             >
               <ArrowUpRight
                 size={12}

@@ -36,19 +36,33 @@ The path starts at `public/`, so `public/images/profile.jpg` is written
 
 ## Adding your CV
 
-1. Save the PDF as `public/cv.pdf`.
-2. In `src/data/aboutme.ts`, uncomment:
+The CV is served from `public/CV.pdf` (`cvUrl: "/CV.pdf"` in
+`src/data/aboutme.ts`). To update it, save the new PDF over that file. The
+name is case-sensitive on GitHub Pages.
+
+Keep the phone number out of the web copy: anything in `public/` is public
+and gets scraped.
+
+## Adding result figures to publications and projects
+
+1. Screenshot the one plot or table that carries the result, cropped tight.
+   The thumbnail is a 4:3 frame, so roughly 1200x900 px is ideal; very wide
+   or very tall crops end up small inside it.
+2. Save it under `public/images/publications/` (or `public/images/projects/`).
+3. Add it to the entry in `src/data/publication.ts` (or `portfolio.ts`):
 
    ```ts
-   cvUrl: "/cv.pdf",
+   imageUrl: "/images/publications/icd-review.png",
+   imageCaption: "Table 3. ...", // optional, shown when the figure is enlarged
    ```
+
+Clicking a thumbnail opens the full-size figure. Give every entry in a section
+a figure, or none, so the text column lines up.
 
 ## Still to fill in
 
 - `src/data/publication.ts` has `TODO` strings where co-author lists go. Replace
   them with the real author lists. Your own name can be wrapped in `<b></b>`.
-- `src/data/aboutme.ts`: uncomment `githubUsername` once your repos are public,
-  and `googleScholarUrl` if you make a Scholar profile.
 - `src/data/portfolio.ts`: uncomment the `codeUrl` lines once the repos exist.
 
 ## Running it locally

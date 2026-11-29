@@ -28,9 +28,7 @@ const ptSerif = PT_Serif({
 export const metadata: Metadata = {
   title: customMetadata.title || aboutMe.name,
   description: customMetadata.description || aboutMe.description,
-  icons: {
-    icon: "/favicon.ico",
-  },
+  // Icons come from src/app/favicon.ico, icon.svg and apple-icon.png.
 };
 
 export default function RootLayout({
@@ -44,24 +42,25 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} ${notoSerif.variable} ${ptSerif.variable} antialiased`}
       >
         <main className="">{children}</main>
-        <footer className="border-t border-neutral-200 dark:border-neutral-800 bg-[#FFFCF8]">
+        {/* The site has no dark mode, so the footer stays light too. */}
+        <footer className="border-t border-neutral-200 bg-[#FFFCF8]">
           <div className="flex flex-row mx-auto max-w-7xl px-6 py-12 md:flex md:items-start md:justify-between ">
-            <div className="mb-4 text-sm text-neutral-600 dark:text-neutral-400">
+            <div className="mb-4 text-sm text-neutral-600">
               <p>
                 © {new Date().getFullYear()} {aboutMe.name}.
               </p>
               {aboutMe.secretDescription && (
-                <p className="text-xs text-neutral-600 dark:text-neutral-400 mt-4">
+                <p className="text-xs text-neutral-600 mt-4">
                   {aboutMe.secretDescription}
                 </p>
               )}
             </div>
             <div className="mb-4">
-              <p className="text-sm text-neutral-500 dark:text-neutral-500 justify">
+              <p className="text-sm text-neutral-500 justify">
                 Built with{" "}
                 <a
                   href="https://github.com/tovacinni/research-website-template"
-                  className="underline hover:text-neutral-800 dark:hover:text-neutral-300 transition-colors"
+                  className="underline hover:text-accent transition-colors"
                 >
                   research-website-template
                 </a>

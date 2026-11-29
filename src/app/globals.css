@@ -20,6 +20,27 @@ body {
     serif;
 }
 
+::selection {
+  background: theme("colors.accent.light");
+  color: theme("colors.accent.dark");
+}
+
+/* Enlarged publication / project figures */
+dialog.figure-lightbox {
+  max-width: min(64rem, 92vw);
+  max-height: 92vh;
+}
+
+dialog.figure-lightbox::backdrop {
+  background: rgb(9 9 11 / 0.75);
+  backdrop-filter: blur(4px);
+}
+
+/* Stop the page scrolling behind an open figure */
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+
 /* Elements marked with sans or font-sans will use Geist */
 .font-sans,
 .sans {

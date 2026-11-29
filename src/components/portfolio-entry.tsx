@@ -1,18 +1,16 @@
-import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { Portfolio } from "@/data/portfolio";
+import { FigureThumbnail } from "@/components/figure-thumbnail";
 
 export function PortfolioEntry({ portfolio }: { portfolio: Portfolio }) {
   return (
     <div className="flex flex-col sm:flex-row gap-6">
       {portfolio.imageUrl && (
-        <div className="w-1/4 min-w-[160px] relative">
-          <Image
+        <div className="w-full max-w-sm sm:w-44 shrink-0">
+          <FigureThumbnail
             src={portfolio.imageUrl}
-            alt={portfolio.title}
-            width={160}
-            height={200}
-            className="rounded-lg"
+            alt={`Figure from ${portfolio.title}`}
+            caption={portfolio.imageCaption}
           />
         </div>
       )}
@@ -21,7 +19,9 @@ export function PortfolioEntry({ portfolio }: { portfolio: Portfolio }) {
           {portfolio.projectUrl ? (
             <a
               href={portfolio.projectUrl}
-              className="group inline-flex items-center gap-2 hover:text-zinc-600 transition-colors duration-300"
+              className="group inline-flex items-center gap-2 hover:text-accent transition-colors duration-300"
+              target="_blank"
+              rel="noopener noreferrer"
             >
               {portfolio.title}
               <ArrowUpRight
@@ -39,7 +39,7 @@ export function PortfolioEntry({ portfolio }: { portfolio: Portfolio }) {
             {portfolio.technologies.map((tech, index) => (
               <span
                 key={index}
-                className="text-xs text-zinc-600 px-2 py-1 bg-zinc-100 rounded-full"
+                className="text-xs text-accent-dark px-2 py-1 bg-accent-light/50 rounded-full"
               >
                 {tech}
               </span>
@@ -51,7 +51,9 @@ export function PortfolioEntry({ portfolio }: { portfolio: Portfolio }) {
           {portfolio.projectUrl && (
             <a
               href={portfolio.projectUrl}
-              className="group inline-flex items-center gap-2 text-xs text-zinc-500 hover:text-zinc-900 transition-colors duration-300"
+              className="group inline-flex items-center gap-2 text-xs text-zinc-500 hover:text-accent transition-colors duration-300"
+              target="_blank"
+              rel="noopener noreferrer"
             >
               <ArrowUpRight
                 size={12}
@@ -63,7 +65,9 @@ export function PortfolioEntry({ portfolio }: { portfolio: Portfolio }) {
           {portfolio.codeUrl && (
             <a
               href={portfolio.codeUrl}
-              className="group inline-flex items-center gap-2 text-xs text-zinc-500 hover:text-zinc-900 transition-colors duration-300"
+              className="group inline-flex items-center gap-2 text-xs text-zinc-500 hover:text-accent transition-colors duration-300"
+              target="_blank"
+              rel="noopener noreferrer"
             >
               <ArrowUpRight
                 size={12}

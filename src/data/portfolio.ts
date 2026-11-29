@@ -2,7 +2,8 @@ export interface Portfolio {
   title: string;
   description: string;
   technologies?: string[];
-  imageUrl?: string;
+  imageUrl?: string; // e.g. "/images/projects/pareto-front.png"
+  imageCaption?: string; // shown when the figure is enlarged
   projectUrl?: string;
   codeUrl?: string;
 }

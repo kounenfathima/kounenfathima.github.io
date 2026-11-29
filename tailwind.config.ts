@@ -11,6 +11,13 @@ export default {
       colors: {
         background: "var(--background)",
         foreground: "var(--foreground)",
+        // Site accent: links, hovers, your name in author lists.
+        // Change these three to re-theme the site (src/app/icon.svg uses DEFAULT too).
+        accent: {
+          DEFAULT: "#0f766e",
+          dark: "#115e59",
+          light: "#ccfbf1",
+        },
       },
     },
   },
