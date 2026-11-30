@@ -14,6 +14,9 @@ export const portfolioData: Portfolio[] = [
     description:
       "Multi-objective design reports Pareto fronts, but some properties are gates rather than preferences. Do standard methods actually return designs that pass them? Benchmarked on ddPCA data, where folding and binding free energies are measured separately.",
     technologies: ["Python", "PyTorch", "ESM-2"],
+    imageUrl: "/images/projects/constrained_img.png",
+    imageCaption:
+      "Five methods on the additive GRB2-SH3 landscape (1,200 oracle calls each, 5 seeds) as the constraint τ tightens. Left: best feasible binding ddG (lower is better). Right: share of the 20 returned designs that pass the constraint. Bands are ±1 sd over seeds.",
     // Repo is still private: this link 404s for visitors until it is made public.
     codeUrl: "https://github.com/kounenfathima/constrained-protein-design",
   },
